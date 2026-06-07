@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shillong Teer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,sans-serif;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    min-height:100vh;
+    color:white;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:15px;
+}
+
+.profile{
+    text-align:center;
+    margin-top:15px;
+}
+
+.profile img{
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    border:3px solid #00f7ff;
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.profile h2{
+    margin-top:10px;
+    color:#ffd700;
+}
+
+.live{
+    text-align:center;
+    margin-top:10px;
+    color:#00ff99;
+    font-weight:bold;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:15px;
+    margin-top:15px;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    margin-top:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.calcBtn{
+    background:#ffd700;
+    color:black;
+}
+
+.vipBtn{
+    background:#00d9ff;
+    color:black;
+}
+
+.closeBtn{
+    background:red;
+    color:white;
+}
+
+.adminBtn{
+    background:#ff00aa;
+    color:white;
+}
+
+.copyBtn{
+    background:#e1b12c;
+    color:black;
+    padding:8px;
+    font-size:14px;
+    margin-top:8px;
+}
+
+.resultBox{
+    background:black;
+    padding:15px;
+    border-radius:10px;
+    margin-top:12px;
+    text-align:center;
+    font-size:20px;
+    box-shadow:0 0 12px #00f7ff;
+}
+
+.locked{
+    filter:blur(5px);
+    user-select:none;
+}
+
+.small{
+    font-size:13px;
+    color:#ccc;
+}
+
+#vipModal,
+#adminPanel{
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+
+}
+
+.modalContent{
+
+    width:90%;
+    max-width:370px;
+    background:white;
+    color:black;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    max-height:90vh;
+    overflow:auto;
+
+}
+
+.upiBox{
+
+    margin-top:15px;
+    background:#f1f2f6;
+    border:2px dashed #302b63;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:16px;
+    color:#2f3542;
+    word-break:break-all;
+    cursor:pointer;
+    transition:background 0.2s ease;
+
+}
+
+.upiBox:hover{
+    background:#e1e2e6;
+}
+
+.whatsappBox{
+
+    margin-top:10px;
+    background:#25D366;
+    color:white;
+    padding:10px;
+    border-radius:10px;
+    font-weight:bold;
+
+}
+
+.vipStatus{
+
+    margin-top:10px;
+    text-align:center;
+    color:#00ff99;
+    font-weight:bold;
+
+}
+
+.footer{
+
+    text-align:center;
+    margin-top:20px;
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:30px;
+
+}
+
+.codeBox{
+
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+    border:1px solid #00f7ff;
+
+}
+
+.codeText{
+
+    color:#00ff99;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+    word-break:break-word;
+
+}
+
+.vipInput{
+
+    background:black !important;
+    color:#00ff99 !important;
+    border:2px solid #00f7ff !important;
+    font-size:18px !important;
+    font-weight:bold;
+
+}
+
+.contactText{
+
+    color:#00ff99;
+    font-size:18px;
+    font-weight:bold;
+    line-height:32px;
+
+}
+
+/* FLOATING SIDE ADMIN TRIGGER WITH TARGET ICON */
+.sideAdminTrigger{
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    width:35px;
+    height:35px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:50%;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    user-select:none;
+    z-index:99;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.sideAdminTrigger:hover{
+    opacity: 1;
+    background:rgba(255,255,255,0.2);
+    border-color:#ff00aa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TARGET ICON FOR SECRET ADMIN ENTRY (BOTTOM RIGHT CORNER) -->
+<div class="sideAdminTrigger" onclick="openAdmin()">🎯</div>
+
+<div class="container">
+
+<div class="profile">
+
+<img src="./download.jpg">
+
+<h2>TEER HACKER</h2>
+
+</div>
+
+<div class="live" id="clock"></div>
+
+<div class="card">
+
+<input type="number"
+id="fr"
+placeholder="FR Result">
+
+<input type="number"
+id="sr"
+placeholder="SR Result">
+
+<input type="text"
+id="club"
+placeholder="Club Name">
+
+<input type="date"
+id="date">
+
+<button class="calcBtn"
+onclick="calculate()">
+SHOW RESULT
+</button>
+
+<button class="vipBtn"
+onclick="openVIP()">
+ACTIVATE VIP
+</button>
+
+<div class="vipStatus"
+id="vipStatus"></div>
+
+<div id="result"></div>
+
+</div>
+
+<div class="footer">
+🎯SHILLONG TEER © 2026
+</div>
+
+</div>
+
+<div id="vipModal">
+
+<div class="modalContent">
+
+<h2>VIP PAYMENT</h2>
+
+<h3 style="color:red;">
+₹450 FOR 7 DAYS
+</h3>
+
+<div class="upiBox" onclick="redirectToPay(event)">
+    <div style="font-size:13px; color:#7f8c8d; margin-bottom:4px;">👉 TAP TO PAY AUTOMATICALLY 👈</div>
+    <div style="color:#2c3e50; font-size:17px; letter-spacing:0.5px;">shillongteer@ptyes</div>
+    <button class="copyBtn" onclick="copyUPI(event)">OR COPY UPI ID</button>
+</div>
+
+<div class="whatsappBox">
+WhatsApp: +91 9089220715
+</div>
+
+<p style="margin-top:10px;">
+After payment send screenshot on WhatsApp
+</p>
+
+<button class="vipBtn"
+onclick="sendWhatsApp()">
+SEND PAYMENT SCREENSHOT
+</button>
+
+<hr style="margin:15px 0;">
+
+<input type="text"
+id="vipCodeInput"
+class="vipInput"
+placeholder="Enter VIP Code">
+
+<button class="vipBtn"
+onclick="activateVIP()">
+Activate VIP
+</button>
+
+<button class="closeBtn"
+onclick="closeVIP()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<div id="adminPanel">
+
+<div class="modalContent">
+
+<h2>ADMIN PANEL</h2>
+
+<input type="text"
+id="newVIPCode"
+placeholder="Create VIP Code">
+
+<button class="adminBtn"
+onclick="saveVIPCode()">
+SAVE VIP CODE
+</button>
+
+<div id="vipCodeList"></div>
+
+<button class="closeBtn"
+onclick="closeAdmin()">
+CLOSE
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* CLOCK */
+
+function updateClock(){
+
+    let now = new Date();
+
+    document.getElementById("clock")
+    .innerHTML =
+    now.toLocaleString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+/* VIP MODAL */
+
+function openVIP(){
+
+    document.getElementById("vipModal")
+    .style.display="flex";
+
+}
+
+function closeVIP(){
+
+    document.getElementById("vipModal")
+    .style.display="none";
+
+}
+
+/* NATIVE UPI REDIRECT FUNCTION */
+function redirectToPay(event) {
+    let upiId = "shillongteer@ptyes";
+    let payeeName = encodeURIComponent("Shillong Teer VIP");
+    let amount = "450";
+    let currency = "INR";
+    let transactionNote = encodeURIComponent("VIP Activation 7 Days");
+    
+    let upiUrl = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${amount}&cu=${currency}&tn=${transactionNote}`;
+    
+    window.location.href = upiUrl;
+}
+
+/* COPY UPI FUNCTION */
+function copyUPI(event){
+    event.stopPropagation(); 
+    navigator.clipboard.writeText("shillongteer@ptyes").then(() => {
+        alert("UPI ID copied to clipboard!");
+    }).catch(err => {
+        alert("Failed to copy UPI ID automatically. Please copy it manually.");
+    });
+}
+
+/* WHATSAPP */
+
+function sendWhatsApp(){
+
+    let phone = "919089220715";
+
+    let message =
+    encodeURIComponent(
+    "Hello Sir, I have completed VIP payment. Please activate my Shillong Teer VIP code."
+    );
+
+    let url =
+    "https://wa.me/" + phone + "?text=" + message;
+
+    window.open(url,"_blank");
+
+}
+
+/* ADMIN */
+
+const ADMIN_PASS = "7564887793admin";
+
+function openAdmin(){
+
+    let pass =
+    prompt("Enter Admin Password");
+
+    if(pass === ADMIN_PASS){
+
+        document.getElementById("adminPanel")
+        .style.display="flex";
+
+        loadVIPCodes();
+
+    }else{
+
+        alert("Wrong Password");
+
+    }
+
+}
+
+function closeAdmin(){
+
+    document.getElementById("adminPanel")
+    .style.display="none";
+
+}
+
+/* SAVE VIP CODE */
+
+function saveVIPCode(){
+
+    let code =
+    document.getElementById("newVIPCode")
+    .value;
+
+    if(!code){
+
+        alert("Enter VIP Code");
+
+        return;
+
+    }
+
+    let allCodes =
+    JSON.parse(
+    localStorage.getItem("vipCodes")
+    || "[]"
+    );
+
+    allCodes.push({
+
+        code:code,
+        created:new Date().getTime(),
+        usedDevice:null
+
+    });
+
+    localStorage.setItem(
+    "vipCodes",
+    JSON.stringify(allCodes)
+    );
+
+    document.getElementById("newVIPCode")
+    .value="";
+
+    loadVIPCodes();
+
+    alert("VIP Code Added");
+
+}
+
+/* LOAD VIP CODES */
+
+function loadVIPCodes(){
+
+    let allCodes =
+    JSON.parse(
+    localStorage.getItem("vipCodes")
+    || "[]"
+    );
+
+    let html="";
+
+    allCodes.forEach((item,index)=>{
+
+        html += `
+
+        <div class="codeBox">
+
+        <div class="codeText">
+
+        ${item.code}
+
+        </div>
+
+        <button class="closeBtn"
+        onclick="deleteVIPCode(${index})">
+
+        DELETE
+
+        </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("vipCodeList")
+    .innerHTML = html;
+
+}
+
+/* DELETE VIP CODE */
+
+function deleteVIPCode(index){
+
+    let allCodes =
+    JSON.parse(
+    localStorage.getItem("vipCodes")
+    || "[]"
+    );
+
+    allCodes.splice(index,1);
+
+    localStorage.setItem(
+    "vipCodes",
+    JSON.stringify(allCodes)
+    );
+
+    loadVIPCodes();
+
+}
+
+/* ACTIVATE VIP */
+
+function activateVIP(){
+
+    let code =
+    document.getElementById("vipCodeInput")
+    .value;
+
+    let allCodes =
+    JSON.parse(
+    localStorage.getItem("vipCodes")
+    || "[]"
+    );
+
+    let valid =
+    allCodes.find(
+    item => item.code === code
+    );
+
+    if(valid){
+
+        /* DEVICE ID */
+
+        let deviceID =
+        localStorage.getItem("deviceID");
+
+        if(!deviceID){
+
+            deviceID =
+            "DEV-" +
+            Math.random()
+            .toString(36)
+            .substring(2,12);
+
+            localStorage.setItem(
+            "deviceID",
+            deviceID
+            );
+
+        }
+
+        /* ONE DEVICE ONLY */
+
+        if(valid.usedDevice &&
+           valid.usedDevice !== deviceID){
+
+            alert(
+            "This VIP code is already used on another phone."
+            );
+
+            return;
+
+        }
+
+        valid.usedDevice = deviceID;
+
+        localStorage.setItem(
+        "vipCodes",
+        JSON.stringify(allCodes)
+        );
+
+        /* VIP EXPIRY */
+
+        let expiry = new Date();
+
+        expiry.setDate(
+        expiry.getDate()+7
+        );
+
+        localStorage.setItem(
+        "vipExpiry",
+        expiry.getTime()
+        );
+
+        localStorage.setItem(
+        "activeVIPCode",
+        code
+        );
+
+        alert(
+        "VIP Activated Successfully"
+        );
+
+        closeVIP();
+
+        checkVIP();
+
+    }else{
+
+        alert(
+        "Invalid VIP Code. Contact Admin."
+        );
+
+    }
+
+}
+
+/* VIP CHECK */
+
+function isVIP(){
+
+    let expiry =
+    localStorage.getItem("vipExpiry");
+
+    if(!expiry) return false;
+
+    return Date.now()
+    < parseInt(expiry);
+
+}
+
+function checkVIP(){
+
+    let status =
+    document.getElementById("vipStatus");
+
+    if(isVIP()){
+
+        let expiry =
+        new Date(
+        parseInt(
+        localStorage.getItem("vipExpiry")
+        )
+        );
+
+        let activeCode =
+        localStorage.getItem("activeVIPCode");
+
+        status.innerHTML =
+
+        "✅ VIP ACTIVE<br>" +
+
+        "CODE : " + activeCode +
+
+        "<br>UNTIL : " +
+
+        expiry.toLocaleDateString();
+
+    }else{
+
+        status.innerHTML =
+        "❌ VIP NOT ACTIVE";
+
+    }
+
+}
+
+checkVIP();
+
+/* FORMULA FUNCTIONS */
+
+function getEnding(n){
+
+    return Math.abs(n)%10;
+
+}
+
+function getHouse(n){
+
+    return Math.floor(n/10);
+
+}
+
+function getValue(n){
+
+    return (n+5)%10;
+
+}
+
+/* CALCULATOR SYSTEM */
+
+function calculate(){
+
+    let fr =
+    parseInt(
+    document.getElementById("fr").value
+    );
+
+    let sr =
+    parseInt(
+    document.getElementById("sr").value
+    );
+
+    let club =
+    document.getElementById("club").value;
+
+    let dateInput =
+    document.getElementById("date").value;
+
+    if(!fr || !sr || !club || !dateInput){
+
+        alert("Fill all fields");
+
+        return;
+
+    }
+
+    let d =
+    new Date(dateInput).getDate();
+
+    /* OLD CORES RESTORED EXACTLY UNCHANGED */
+
+    let tA=getEnding(fr+sr+d);
+
+    let tB=getEnding(
+    Math.abs(
+    getHouse(fr)-getEnding(sr)
+    )
+    );
+
+    let vA=getValue(tA);
+
+    let vB=getValue(tB);
+
+    let g1=tA+""+tB;
+
+    let g2=vA+""+vB;
+
+    let g3=tA+""+vB;
+
+    let g4=vA+""+tB;
+
+    let out = `
+
+    <div class="card">
+
+    <div class="small">
+
+    ${club} | ${dateInput}
+
+    </div>
+
+    `;
+
+    if(isVIP()){
+        
+        /* HIT NUMBERS ARRAY TARGET GENERATOR USING YESTERDAY'S REFERENCE */
+        let dateObj = new Date(dateInput);
+        let todayDigit = dateObj.getDate() % 10;
+        let todayVal = (todayDigit + 5) % 10;
+        
+        let yesterdayObj = new Date(dateObj);
+        yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+        let yesterdayDigit = yesterdayObj.getDate() % 10;
+        let yesterdayVal = (yesterdayDigit + 5) % 10;
+
+        let dateEndings = [todayDigit, todayVal, yesterdayDigit, yesterdayVal];
+        
+        /* STRICT SELECTION COUNTS: 3 FOR HOUSE HITS, DECREASED TO 2 FOR ENDING HITS */
+        let houseCountTarget = 3; 
+        let endingCountTarget = 2; 
+
+        // Generator for House combinations
+        function getHouseHits(house, limit) {
+            let hits = new Set();
+            for(let end of dateEndings) {
+                if(end !== tB && end !== vB) {
+                    hits.add(house + "" + end);
+                }
+                if(hits.size >= limit) break;
+            }
+            let backup = 0;
+            while(hits.size < limit) {
+                if(backup !== tB && backup !== vB) {
+                    hits.add(house + "" + backup);
+                }
+                backup++;
+            }
+            return Array.from(hits);
+        }
+
+        // Generator for Ending combinations
+        function getEndingHits(ending, limit) {
+            let hits = new Set();
+            for(let hSource of dateEndings) {
+                if(hSource !== tA && hSource !== vA) {
+                    hits.add(hSource + "" + ending);
+                }
+                if(hits.size >= limit) break;
+            }
+            let backup = 0;
+            while(hits.size < limit) {
+                if(backup !== tA && backup !== vA) {
+                    hits.add(backup + "" + ending);
+                }
+                backup++;
+            }
+            return Array.from(hits);
+        }
+
+        let mainHouseHits = getHouseHits(tA, houseCountTarget);
+        let valueHouseHits = getHouseHits(vA, houseCountTarget);
+        
+        let mainEndingHits = getEndingHits(tB, endingCountTarget);
+        let valueEndingHits = getEndingHits(vB, endingCountTarget);
+
+        out += `
+
+        <div class="resultBox">
+
+        🎯 FR/SR MUST PLAY  HIT NUMBERS
+        <br><br>
+
+        <span style="color:#ffd700;">H-${tA} Hits:</span> ${mainHouseHits.join(", ")}
+        <br>
+        <span style="color:#00f7ff;">H-${vA} Hits:</span> ${valueHouseHits.join(", ")}
+        <br>
+        <span style="color:#00ff99;">E-${tB} Hits:</span> ${mainEndingHits.join(", ")}
+        <br>
+        <span style="color:#ff00aa;">E-${vB} Hits:</span> ${valueEndingHits.join(", ")}
+
+        </div>
+
+        <div class="resultBox">
+
+        H:${tA} (${vA})
+
+        <br><br>
+
+        E:${tB} (${vB})
+
+        </div>
+
+        `;
+
+    }else{
+
+        out += `
+
+        <div class="resultBox locked">
+
+        12,45,67,89
+
+        </div>
+
+        <div class="resultBox">
+
+        <div class="contactText">
+
+        🔒 CONTACT ADMIN
+        <br>
+
+        TO VIEW HOUSE ENDING
+
+        <br><br>
+
+        📱 +91 9089220715
+
+        </div>
+
+        </div>
+
+        `;
+
+    }
+
+    out += `</div>`;
+
+    document.getElementById("result")
+    .innerHTML = out;
+
+}
+
+</script>
+
+</body>
+</html>
